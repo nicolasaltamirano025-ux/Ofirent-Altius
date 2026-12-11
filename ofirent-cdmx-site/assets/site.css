@@ -531,3 +531,8 @@
     .promo-card{padding:22px 20px 20px;}
     .btn.promo-btn{align-self:stretch;justify-content:center;}
   }
+  /* BLOG-IMAGENES: portada e imagenes dentro de los articulos del blog (entregadas por la agencia SEO por ID de articulo) */
+  .blog-hero-img{display:block;height:auto;aspect-ratio:3/2;background:var(--paper);}
+  .blog-body .blog-figure{margin:26px 0 30px;}
+  .blog-body .blog-figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px;border:1px solid var(--line);background:var(--paper);}
+  @media (max-width:640px){ .blog-body .blog-figure{margin:20px 0 24px;} }
