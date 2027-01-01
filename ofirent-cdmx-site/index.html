@@ -284,6 +284,7 @@
                 </div>
                 <div class="full"><label for="lf-comments">Comentarios</label><textarea id="lf-comments" name="comments"></textarea></div>
               </div>
+              <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="lf-sitio">No llenes este campo</label><input type="text" id="lf-sitio" name="sitio_web" tabindex="-1" autocomplete="off"></div>
               <button type="submit">Enviar</button>
               <div class="lead-form-msg" id="lf-msg"></div>
             </form>
@@ -924,6 +925,7 @@
     var form = document.getElementById('lead-form');
     if(!form) return;
     var msg = document.getElementById('lf-msg');
+    var abierto = Date.now();
     form.addEventListener('submit', function(e){
       e.preventDefault();
       var btn = form.querySelector('button[type="submit"]');
@@ -938,7 +940,9 @@
         location: form.location.value,
         serviceType: form.serviceType.value,
         comments: form.comments.value.trim(),
-        source: 'OfiRent CDMX'
+        source: 'OfiRent CDMX',
+        sitio_web: form.sitio_web.value,
+        ms: Date.now() - abierto
       };
       fetch('https://ofirent-resenas.vercel.app/api/lead', {
         method: 'POST',

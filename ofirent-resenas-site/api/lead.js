@@ -3,6 +3,8 @@
 // Escribe en la tabla "Leads" (separada de "Reseñas"), misma base y token que review.js.
 // Acepta peticiones cross-origin desde los sitios de OfiRent y Torre Altius.
 
+const { motivoSpam } = require('./_lib/spam.js');
+
 const LEADS_TABLE_ID = 'tbl6E6ipJTHkb2YBV';
 
 const ALLOWED_ORIGINS = [
@@ -41,6 +43,15 @@ module.exports = async (req, res) => {
   }
 
   const { name, company, phone, email, location, serviceType, comments, source } = req.body || {};
+
+  // Bots: no se guardan ni avisan. Se contesta con error (no con un "gracias" falso)
+  // para que, si alguna vez cae una persona, el sitio la mande a WhatsApp.
+  const motivo = motivoSpam(req.body);
+  if (motivo) {
+    console.warn(`lead descartado: ${motivo} (${origin || 'sin origen'})`);
+    res.status(422).json({ error: 'No se pudo enviar. Escríbenos por WhatsApp.' });
+    return;
+  }
 
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!name || !phone) {
