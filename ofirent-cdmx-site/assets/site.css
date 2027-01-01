@@ -508,6 +508,7 @@
   .promo-aniv .eyebrow{color:var(--gold);margin-bottom:8px;}
   .promo-aniv .eyebrow::before{background:var(--gold);}
   .promo-title{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(28px,3.6vw,46px);line-height:1.05;text-transform:uppercase;color:#fff;}
+  .promo-vigencia{display:inline-block;margin:12px 0 0;padding:6px 14px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700;font-size:15px;line-height:1.3;}
   .promo-sub{max-width:64ch;margin:16px 0 28px;font-size:16px;line-height:1.65;color:#d9ece1;}
   .promo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
   .promo-card{display:flex;flex-direction:column;gap:6px;padding:28px 28px 26px;background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 20px 48px rgba(0,0,0,.24);}
